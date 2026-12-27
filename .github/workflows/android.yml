@@ -30,10 +30,12 @@ jobs:
         run: |
           unzip -o project.zip -d project
           find project -name settings.gradle -o -name settings.gradle.kts
-
+          
       - name: Build APK
         run: |
-          cd project/raspisanie_8a_widget
+          PROJECT_DIR=$(dirname "$(find project -name settings.gradle -o -name settings.gradle.kts | head -n 1)")
+          echo "Project directory: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
           gradle assembleDebug
 
       - name: Upload APK
