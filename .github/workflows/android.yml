@@ -36,10 +36,11 @@ jobs:
           PROJECT_DIR=$(dirname "$(find project -name settings.gradle -o -name settings.gradle.kts | head -n 1)")
           echo "Project directory: $PROJECT_DIR"
           cd "$PROJECT_DIR"
-          gradle assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
+          gradle assembleDebug 
+               - name: Find and Upload APK
+       uses: actions/upload-artifact@v4
+       with:
           name: расписание-8а
-          path: project/raspisanie_8a_widget/app/build/outputs/apk/debug/app-debug.apk
+          path: project/**/*.apk
+          if-no-files-found: error
+                
