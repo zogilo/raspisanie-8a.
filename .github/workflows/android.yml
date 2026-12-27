@@ -38,8 +38,8 @@ jobs:
           cd "$PROJECT_DIR"
           gradle assembleDebug 
                - name: Find and Upload APK
-       uses: actions/upload-artifact@v4
-       with:
+      - uses: actions/upload-artifact@v4
+        with:
           name: расписание-8а
           path: project/**/*.apk
           if-no-files-found: error
