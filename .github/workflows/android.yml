@@ -27,10 +27,11 @@ jobs:
 
       - run: |
           unzip -o project.zip -d project
-          cd project/raspisanie_8a_widget
+          PROJECT_DIR=$(find project -name settings.gradle -printf '%h\n' | head -n1)
+          cd "$PROJECT_DIR"
           gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: raspisanie-8a-apk
-          path: project/raspisanie_8a_widget/app/build/outputs/apk/debug/app-debug.apk
+          path: project/**/app/build/outputs/apk/debug/app-debug.apk
